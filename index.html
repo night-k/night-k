@@ -1,131 +1,380 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elliott / night-k · 交互原型与实验</title>
-<meta name="description" content="我在做车间生产、订单履约与项目排期的交互原型，也在本地搭文生图和图生视频的工作流。这里收录了能亲手试的页面和实时 3D 实验。">
-<meta name="theme-color" content="#0c0d0f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 42 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23ff5b24' d='M10 1h32l-3 7H7zM6 12h24l-3 7H3zM2 23h31l-3 7H0z'/%3E%3C/svg%3E">
-<link rel="preload" href="mode0.webp" as="image">
-<style>:root{--orange:#ff612b;--text:#f6f6f5;--muted:#a2a3a9;--line:#ffffff21;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;color-scheme:dark;background:#0b0c0e;color:var(--text);font:16px/1.5 Arial,'Microsoft YaHei UI','PingFang SC',sans-serif;scroll-behavior:smooth}
-*{margin:0;box-sizing:border-box}a,button{color:inherit;text-decoration:none;border:none;padding:0;cursor:pointer;font:inherit;background:none;transition:color .25s,background-color .25s,border-color .25s,transform .4s}a:hover,button:hover{color:var(--orange)}:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
-.wrap{width:min(88%,1640px);margin:auto}#top{overflow:hidden;position:relative;background:radial-gradient(ellipse 39% 64% at 69% 46%,#24272e80,transparent),linear-gradient(127deg,#101113,#0a0b0e 67%,#101113)}
-header,footer{display:flex;align-items:center;position:relative;z-index:3;font-size:14px;height:clamp(78px,9.7vh,110px)}header{justify-content:space-between;border-bottom:1px solid var(--line)}.brand,.git,nav,.label,.action,.action a,.guide,.controls,.modes,.tip,.links,.title,.modalhead,.tabs{display:flex;align-items:center}
-.brand{font:700 24px/1 Arial;letter-spacing:-1.2px;gap:12px}.brand svg{width:35px;color:var(--orange)}nav{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(42px,4vw,86px);color:#d7d7d9}nav a{padding:16px 0;letter-spacing:1px}.git{gap:9px;border:1px solid #ffffff35;border-radius:28px;font:500 14px/1 Arial;padding:10px 17px}.git:hover{border-color:var(--orange)}
-.hero{position:relative;height:clamp(610px,min(85vh,54vw),995px);display:flex;align-items:center;padding-bottom:5%}.intro{position:relative;z-index:2;pointer-events:none}.intro>*{animation:appear .95s cubic-bezier(.23,1,.32,1) both}.intro h1{animation-delay:.1s}.intro p{animation-delay:.19s}.intro .action{animation-delay:.28s}@keyframes appear{from{opacity:0;transform:translateY(30px);filter:blur(5px)}}
-.label,.entry small,.toy small,.notes small,.film span{letter-spacing:.105em;font:12px/1.5 var(--mono);color:#a5a7ae}.label{gap:14px;letter-spacing:.13em}.label em{width:34px;height:2px;background:var(--orange)}.label b{color:#56595f}.intro .label{color:#c0c1c5}
-h1{font:600 clamp(127px,12.9vw,240px)/1 Arial,sans-serif;letter-spacing:-.069em;margin:1.2vw 0 1.95vw -.051em;color:#f9f9f8}h1 span{color:var(--orange);font-family:Arial;letter-spacing:0;margin-left:.072em;display:inline-block;line-height:.88;position:relative;color:transparent;width:.16em}h1 span:after{position:absolute;content:"";background:var(--orange);width:.146em;aspect-ratio:1;bottom:.08em;left:.025em;border-radius:50%}
-.intro p{color:#bbbcc2;font-size:clamp(16px,1.26vw,23px);line-height:1.94;letter-spacing:.025em;pointer-events:auto}.action{gap:14px;margin-top:clamp(32px,3.2vw,64px)}.action a{height:clamp(49px,3.7vw,64px);padding:0 clamp(24px,2vw,45px);font-size:clamp(14px,1vw,18px);font-weight:500;border:1px solid #ffffff3e;border-radius:100px;gap:11px;pointer-events:auto}.action a:first-child{background:var(--orange);border-color:var(--orange);color:#110b08;font-weight:600}.action i{width:14px;height:14px;background:conic-gradient(currentColor 0 0);mask:conic-gradient(#000 0 0) left top/6px 6px space}.action a:hover{background:#f7f7f6;color:#0c0c0d;transform:translateY(-3px)}
-#rotor{position:absolute;height:97%;width:63%;right:-4.1%;top:-3%;isolation:isolate}#rotor canvas,#still{position:absolute;width:100%;height:100%;inset:0;object-fit:contain;cursor:grab;touch-action:none}#rotor canvas:active{cursor:grabbing}#rotor:not(.online) canvas,.online #still,#rotor:not(.online)~.instrument .tip,#rotor:not(.online)~.instrument #pause{visibility:hidden}#rotor:not(.online) canvas{pointer-events:none}#still{cursor:default}
-.aura{position:absolute;inset:0 -15%;background:radial-gradient(ellipse 45% 47% at 53% 47%,#72839a45,transparent),radial-gradient(ellipse 23% 35% at 75% 62%,#f9632316,transparent);filter:blur(26px)}.aura:after{content:"";position:absolute;bottom:4%;width:45%;left:29%;height:8%;border-radius:50%;background:#000}
-.calibrate{position:absolute;inset:13% 7% 11% 12%;background:linear-gradient(90deg,transparent 49.95%,#ffffff0b 50%,transparent 50.15%),linear-gradient(0deg,transparent 49.95%,#ffffff0b 50%,transparent 50.15%)}.pin{display:block;width:11px;height:11px;position:absolute;transform:translate(-50%,-50%);background:linear-gradient(#ffffff64 0 0) center/1px 100% no-repeat,linear-gradient(#ffffff64 0 0) center/100% 1px no-repeat}.pin:nth-child(even){left:100%}.pin:nth-child(n+3){top:100%}
-.ring{position:absolute;left:52.5%;top:50%;height:89%;aspect-ratio:1;border:1px solid #ffffff12;border-radius:100%;transform:translate(-50%,-50%)}.ring:before,.ring:after{content:"";position:absolute;border-radius:50%;inset:-1.8%;background:repeating-conic-gradient(#dfe6ff38 0 .125deg,transparent .125deg 3deg);mask:radial-gradient(closest-side,transparent 98.5%,black 98.7%);animation:turn 110s linear infinite}.ring:after{inset:-2.8%;background:repeating-conic-gradient(#dfe6ff4d 0 .19deg,transparent .19deg 30deg);mask:radial-gradient(closest-side,transparent 97.1%,black 97.4%)}@keyframes turn{to{transform:rotate(360deg)}}
-.tag{position:absolute;right:7%;top:13%;transform:translate(-22px,-50%);letter-spacing:.1em;font-size:10px;color:#a8aab1;pointer-events:none}.instrument{position:absolute;left:0;right:0;bottom:4.5%;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px;letter-spacing:.075em}.guide{gap:11px}.guide path{animation:wheel 2.7s infinite}@keyframes wheel{50%{transform:translateY(4px)}}
-.controls{gap:10px}.tip{gap:10px;margin-right:10px;font-size:12px;color:#919399}.tip i{width:3px;height:3px;border-radius:50%;background:#696a70}.modes,#pause{border-radius:100px;border:1px solid #ffffff29;background:#191a1eaa;height:42px;padding:4px;backdrop-filter:blur(8px)}.modes button{color:#bbbcc1;padding:0 18px;height:32px;border-radius:24px;font-size:13px}.modes button:hover{color:white}.modes button[aria-pressed=true]{color:white;background:#38393d}#pause{width:42px;display:grid;place-items:center;color:#e1e1e3}#pause:hover{border-color:#ff652c}#pause i{height:12px;width:10px;border-inline:3px solid currentColor}#pause[aria-pressed=true] i{border:0;height:10px;background:var(--orange);border-radius:50%}#top:has(#pause[aria-pressed=true]) .ring:before,#top:has(#pause[aria-pressed=true]) .ring:after{animation-play-state:paused}
-section{padding:clamp(64px,6.3vw,118px) 0;border-top:1px solid var(--line)}.title{gap:24px;justify-content:space-between;margin-bottom:clamp(38px,3.6vw,68px)}.title h2{font-size:clamp(37px,3.4vw,67px);line-height:1.1;font-weight:550;letter-spacing:-.04em}.title sup{font:14px var(--mono);vertical-align:top;color:var(--orange);margin-left:14px;letter-spacing:.06em}.title .label:before{content:'';height:7px;width:7px;background:var(--orange)}.shelf{display:grid;grid-template-columns:1.16fr 1fr;gap:5%;align-items:stretch}
-.projector{position:relative;overflow:hidden;border-radius:14px;min-height:37vw;max-height:860px;isolation:isolate}
-.film{inset:0;background:#282e37;position:absolute;display:grid;place-items:center;overflow:hidden;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .6s,visibility .6s;perspective:1200px;--h:213}.film.show{pointer-events:all;visibility:visible;opacity:1}.film.b0{--h:259}.film.v1{--h:34}.film.g19{--h:155}.film.n0{--h:220}.soft{position:absolute;inset:0;background:linear-gradient(140deg,hsl(var(--h) 26% 42%),hsl(var(--h) 28% 24%) 52%,hsl(var(--h) 25% 14%))}.soft:before{position:absolute;inset:0;content:"";background:repeating-linear-gradient(103deg,#ffffff09 0 1px,transparent 1px 7px);mask:linear-gradient(144deg,black,transparent 60%)}.film img{width:87%;height:auto;border-radius:6px;box-shadow:0 2px 2px #ffffff28,0 0 0 5px #dfe6ff40,0 0 0 6px #20212955,0 28px 50px #0006;transition:transform .8s cubic-bezier(.16,1,.3,1);transform:translateY(13%) rotateX(20deg) rotateY(-15deg) scale(.84)}.film.show img{transform:rotateX(var(--x,6deg)) rotateY(var(--y,-10deg)) rotateZ(-3deg)}.film:hover img{transform:rotateX(var(--x,0deg)) rotateY(var(--y,0deg)) scale(1.035)}
-.film span,.film strong{position:absolute;left:5%;top:5.5%;font-size:12px;text-transform:uppercase;color:#fff}.film strong{inset:auto 5% 5.5% auto;font:13px Arial,'Microsoft YaHei UI',sans-serif}.film strong:before{display:inline-block;content:"";width:7px;height:7px;background:#fff;margin-right:8px;border-radius:50%}.film:focus-visible{outline-offset:-4px}
-.entries{align-self:center}.entry{border-bottom:1px solid var(--line)}.entry:first-child{border-top:1px solid var(--line)}.entry h3 button{display:flex;align-items:center;gap:clamp(16px,1.6vw,34px);width:100%;font-size:clamp(20px,1.72vw,32px);font-weight:500;text-align:left;padding:clamp(19px,1.6vw,32px) 0}.entry small{font-size:14px;letter-spacing:.04em}.entry.active small,.entry.active i{color:var(--orange)}.entry i{margin-left:auto;width:19px;height:19px;position:relative;margin-right:4px}.entry i:before,.entry i:after{content:'';position:absolute;inset:9px 0;background:currentColor;transition:transform .4s}.entry:not(.active) i:after{transform:rotate(90deg)}.detail{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .48s ease,opacity .35s;padding-left:calc(clamp(16px,1.6vw,34px) + 18px)}.active .detail{grid-template-rows:1fr;opacity:1}.detail>div{overflow:hidden}.detail p,.labgrid p,.notes p{font-size:clamp(15px,1.08vw,20px);line-height:1.98;color:#b1b2b9;text-align:left;font-weight:400}.links{gap:9px;flex-wrap:wrap;padding:22px 0 32px}.links a{font-size:13px;padding:8px 15px;border-radius:40px;border:1px solid #ffffff37;white-space:nowrap}.links a:first-child{color:#101012;background:#fafaf7}.links a:hover{background:var(--orange);color:#111;border-color:var(--orange)}.notice{margin-top:24px;color:#97989f;font-size:12px}
-.labgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2%}.toy{text-align:left;display:block}.toy div{border-radius:12px;background:radial-gradient(ellipse at 45% 55%,#2d323c,#15161a 80%);position:relative;aspect-ratio:1.38;overflow:hidden}.toy img,.toy svg{position:absolute;width:100%;height:100%;object-fit:contain;transition:transform 1.05s cubic-bezier(.16,1,.3,1);top:5%;left:0}.toy.turbine img{left:-3%}.toy.knot img{transform:scale(1.33) rotate(-16deg)}.toy.knot div{background:radial-gradient(ellipse at 50% 85%,#153766,#15161a 85%)}.toy.pipeline div{background:radial-gradient(ellipse at 50% 85%,#462519,#171516 85%)}.toy:hover img,.toy:hover svg{transform:scale(1.23) rotate(6deg)}.toy.knot:hover img{transform:scale(1.55) rotate(5deg)}.toy small{position:absolute;top:7%;left:6%;color:#d6d7de;font-size:11px}.toy h3,.notes h3{font-size:clamp(20px,1.65vw,34px);font-weight:500;margin:24px 0 8px}.labgrid p{font-size:clamp(14px,.99vw,18px);color:#a1a2aa}
-.notes{display:grid;grid-template-columns:1fr 1fr;gap:10%}.notes small{color:var(--orange)}.notes p{line-height:2.1;max-width:36em}.notes h3{margin:16px 0}.notes>div{padding-right:4%}footer{gap:4%;height:120px;border-top:1px solid var(--line)}footer .brand{margin-right:auto;font-size:20px}footer .brand svg{width:28px}footer .label{letter-spacing:.07em}footer a:not(.brand){color:#b7b8bb}footer a:hover{color:var(--orange)}
-dialog{color:inherit;border:1px solid #ffffff24;border-radius:20px;width:min(80vw,1050px);margin:auto;padding:32px;background:#121317}dialog::backdrop{background:#000c;backdrop-filter:blur(8px)}body:has(dialog[open]){overflow:hidden}.modalhead{justify-content:space-between;padding-bottom:20px;border-bottom:1px solid var(--line)}.modalhead h2{font-size:22px;font-weight:500}.modalhead button,.tabs button{padding:7px 19px;border:1px solid var(--line);border-radius:24px;font-size:14px}.tabs{gap:10px;justify-content:center;margin:22px auto}.tabs button[aria-pressed=true]{background:var(--text);color:#191a1c}.tabs #play{color:var(--orange)}#demo p{color:#bfc1ca;font-size:15px;line-height:1.9;text-align:center}#demo .shape{height:min(53vh,540px);aspect-ratio:1;margin:auto;position:relative}.shape img,.shape canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}.shape.ready img{display:none}.shape canvas:active{cursor:grabbing}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:35px 0}.flow article{position:relative;background:#1b1d23;border:1px solid var(--line);border-radius:10px;padding:24px 15px}.flow article:not(:last-child):after{position:absolute;left:100%;top:50%;background:var(--orange);height:1px;width:17px;content:''}.flow small,.flow span{display:block;font:12px var(--mono);color:var(--orange);margin-bottom:18px}.flow span{margin:8px 0 0;color:#adaeb2}.flow h4{font-weight:500}.params{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin:24px 0 36px}.params>div{font:21px var(--mono);border-right:1px solid var(--line)}.params>div:last-child{border:0}.params small{font:14px Arial,'Microsoft YaHei UI';margin-bottom:12px;color:#9798a2;display:block}
-@media(max-aspect-ratio:1.42/1){.hero{height:max(640px,60vw)}#rotor{width:65%;right:-5%}.ring{height:81%}}
-@media(min-aspect-ratio:1.95/1){.hero{height:max(680px,48vw);max-height:1050px}.ring{height:88%}}
-@media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
-</head>
-<body>
-<div id="top">
-<header class="wrap"><a class="brand" href="#top" aria-label="night-k 首页"><svg viewBox="0 0 42 32" aria-hidden="true"><path fill="currentColor" d="M10 1h32l-3 7H7zM6 12h24l-3 7H3zM2 23h31l-3 7H0z"/></svg>night-k</a><nav aria-label="主页导航"><a href="#work">作品</a><a href="#lab">实验室</a><a href="#now">近况</a></nav><a class="git" href="https://github.com/night-k" rel="noopener" target="_blank"><svg viewBox="0 0 16 16" height="17" width="17" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.67 0 8.19a8.17 8.17 0 0 0 5.47 7.77c.4.074.55-.18.55-.4v-1.54c-2.23.49-2.7-1.09-2.7-1.09-.36-.95-.89-1.2-.89-1.2-.72-.51.06-.5.06-.5.8.06 1.22.85 1.22.85.72 1.26 1.88.89 2.34.68.07-.53.28-.89.51-1.09-1.78-.2-3.64-.91-3.64-4.04 0-.89.31-1.62.82-2.2-.08-.21-.36-1.04.08-2.17 0 0 .67-.22 2.2.84A7.4 7.4 0 0 1 8 3.82c.68 0 1.36.1 2 .28 1.53-1.06 2.2-.84 2.2-.84.44 1.13.16 1.96.08 2.17.51.58.82 1.31.82 2.2 0 3.14-1.86 3.83-3.65 4.03.29.25.54.75.54 1.52v2.38c0 .22.14.48.55.4A8.18 8.18 0 0 0 16 8.19C16 3.67 12.42 0 8 0Z"/></svg>GitHub</a></header>
-<div class="hero wrap">
-<div class="intro">
-<div class="label"><em></em>PERSONAL PORTFOLIO <b>/</b> 2026</div>
-<h1>Elliott<span>.</span></h1>
-<p>我在做工业软件原型，从电脑上排产，到车间里扫码报工。<br>最近也在本地跑生成模型，试着把一张图变成一段视频。</p>
-<div class="action"><a href="#work"><i aria-hidden="true"></i>浏览作品</a><a href="#lab">逛逛实验室</a></div>
-</div>
-<div id="rotor" data-mode="0">
-<div class="aura"></div>
-<div class="calibrate"><span class="pin"></span><span class="pin"></span><span class="pin"></span><span class="pin"></span></div>
-<div class="ring"></div>
-<img id="still" src="mode0.webp" alt="银黑色涡轮，带橙色刻度和金属扇叶">
-<canvas aria-label="涡轮模型。拖动或用方向键旋转，双击复位并加速。" tabindex="0"></canvas>
-<div class="tag label">FIG. 01 &nbsp; / &nbsp; TURBINE</div>
-</div>
-<div class="instrument">
-<span class="guide"><svg width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2" y="1" width="14" height="20" rx="7"/><path stroke="#ff682e" stroke-width="2" stroke-linecap="round" d="M9 6v3"/></svg>滚动浏览</span>
-<div class="controls"><span class="tip">拖动旋转<i></i>双击加速</span><div class="modes" role="group" aria-label="涡轮显示方式"><button aria-pressed="true">整机</button><button aria-pressed="false">分解</button><button aria-pressed="false">线框</button></div><button id="pause" aria-label="暂停旋转" aria-pressed="false"><i></i></button></div>
-</div>
-</div></div>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elliott — night-k · 交互作品集</title>
+<meta name="description" content="我在做工业软件原型，从电脑上排产，到车间里扫码报工。最近也在本地跑生成模型，试着把一张图变成一段视频。">
+<meta name="theme-color" content="#f6f7fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 42 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill='%23204fff' d='M10 1h32l-3 7H7zM6 12h24l-3 7H3zM2 23h31l-3 7H0z'/%3E%3C/svg%3E">
+<link rel="preload" href="n0.webp" as="image">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;--ink:#12141b;--blue:#204fff;--line:#d8dce3;--quiet:#535965;background:#f6f7fa;color:var(--ink);font:15px/1.6 Arial,'Microsoft YaHei',sans-serif}
+body,h1,h2,h3,p,figure{margin:0}
+a{color:inherit;text-decoration:none}
+button{border:0;background:none;color:inherit;font:inherit;padding:0;cursor:pointer}
+a:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid #436cff;outline-offset:4px}
+a:hover,nav button:hover{color:var(--blue)}
+.wrap{width:min(87%,1370px);margin:auto}
+.row,nav,.brand,.cta,.actions,.tools,.filters{display:flex;align-items:center}
+.row{justify-content:space-between}
+header{height:92px;border-bottom:1px solid var(--line);position:relative;z-index:3}
+.brand{gap:10px;font-size:22px;font-weight:bold;letter-spacing:-1px}
+.logo{display:grid;gap:3px;transform:skew(-22deg);margin:0 4px}
+.logo i{width:27px;height:6px;background:var(--blue)}
+.logo i:nth-child(2){width:20px}
+nav{gap:44px;font-size:14px;font-weight:600}
+nav a{padding:9px 0}
+nav a:first-child{color:var(--blue)}
+.gh{gap:9px;font:600 14px Arial;border:1px solid #c6cbd3;padding:11px 18px;border-radius:30px}
+.gh svg{width:17px;height:17px;fill:currentColor}
+.hero{position:relative;display:flex;align-items:center;min-height:clamp(550px,46vw,746px);isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0 -5% 0 32%;z-index:-2;background:linear-gradient(#c1c9df4a 1px,transparent 1px),linear-gradient(90deg,#c1c9df4a 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse,#000,transparent 70%)}
+.copy{position:relative;z-index:1;width:48%;pointer-events:none}
+.copy a{pointer-events:auto}
+.mono,small,.tag,.num{font:12px/1.45 Consolas,'Courier New',monospace;letter-spacing:1px}
+.kicker{display:flex;align-items:center;gap:12px;font-weight:bold;color:var(--blue);letter-spacing:1.6px}
+.kicker:before{content:'';width:29px;height:2px;background:currentColor}
+h1{font:bold clamp(112px,12.5vw,210px)/.98 Arial;letter-spacing:-.076em;margin:21px 0 24px -.052em}
+h1 span{display:inline-block;width:.138em;height:.138em;background:var(--blue);border-radius:50%;margin-left:.087em}
+h1::first-letter{letter-spacing:-.07em}
+.copy p{font-size:clamp(16px,1.25vw,20px);line-height:1.85;max-width:26em;color:#434953}
+.actions{gap:26px;margin-top:34px}
+.cta{padding:15px 25px;gap:22px;background:var(--ink);color:white;border-radius:32px;font-size:14px;font-weight:bold;transition:.25s}
+.cta:hover{color:white;background:var(--blue);transform:translateY(-2px)}
+.actions>a:last-child{font-weight:bold;font-size:14px;display:flex;gap:9px;align-items:center}
+.compass{position:absolute;bottom:5%;left:0;color:#596170;display:flex;align-items:center;gap:12px;font-size:11px}
+.compass i{position:relative;width:16px;height:24px;border:1.3px solid;border-radius:10px}
+.compass i:before{content:'';width:2px;height:5px;background:currentColor;position:absolute;top:4px;left:6px;border-radius:2px}
+
+#work,#about{border-top:1px solid var(--line);padding:52px 0 80px}
+.titles{align-items:end;margin-bottom:34px}
+h2{font-size:clamp(36px,4.3vw,68px);line-height:1.15;letter-spacing:-.065em}
+h2 sup{font:14px Consolas,monospace;color:var(--blue);letter-spacing:0;vertical-align:top;margin-left:12px}
+.filters{gap:5px;flex-wrap:wrap}
+.filters button{padding:8px 17px;border-radius:26px;color:var(--quiet);font-size:14px}
+.filters button[aria-pressed=true]{background:var(--ink);color:white}
+.filters button:hover{box-shadow:inset 0 0 0 1px #89919c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:50px 2.4vw}
+article{min-width:0}
+.cover{display:block;position:relative;aspect-ratio:1.57;overflow:hidden;border-radius:20px;isolation:isolate;container-type:inline-size;perspective:1100px;background:var(--paper)}
+.tag{position:absolute;top:6%;left:5%;z-index:4;color:var(--tone,#fff);font-size:clamp(10px,2cqw,13px);font-weight:bold}
+.visual{position:absolute;inset:0;transition:transform .45s;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d}
+.cover:hover .visual{scale:1.035}
+.visual{transition:transform .35s,scale .45s;color:#162338}
+.under{margin-top:19px;gap:10px}
+.under h3{font-size:clamp(21px,1.8vw,32px);line-height:1.3;letter-spacing:-.04em}
+.under button{display:flex;gap:6px;align-items:center;font-size:13px;padding:6px 0;flex-shrink:0}
+.under button:hover{color:var(--blue)}
+article p{margin-top:9px;color:var(--quiet);line-height:1.8;max-width:38em}
+.window{position:absolute;width:85%;top:22%;left:9%;transform:rotateX(15deg) rotateY(-12deg) rotateZ(-5deg);border:.75cqw solid #ffffffa6;border-radius:2cqw;box-shadow:0 2px 0 1px #9da9d8,0 5cqw 8cqw #101e6252}
+.nova{--paper:linear-gradient(125deg,#425aff,#98adff)}
+.mes{--paper:radial-gradient(ellipse at 60% 95%,#456072,#151e29 81%)}
+.phone{position:absolute;width:35%;height:113%;border:1cqw solid #111720;border-radius:5cqw;box-shadow:0 0 0 .4cqw #939ca7,1cqw .6cqw 0 .4cqw #4e5962,2cqw 4cqw 6cqw #0008;background:#eef3f8;top:20%;left:13%;padding:3cqw 2cqw;font-size:1.85cqw;transform:rotateZ(-11deg);line-height:1.5}
+.phone+.phone{left:52%;top:12%;transform:rotateZ(9deg);background:#f5f8fb}
+.phone strong{font-size:2.5cqw}
+.phone b{display:block;color:#077871;margin:.9cqw 0;font-size:2.35cqw}
+.phone div{background:white;border-radius:1.6cqw;padding:1.8cqw;margin-top:1.3cqw;box-shadow:0 .4cqw .8cqw #2221}
+.phone .dark{background:#076e68;color:white}
+.phone .dark b{color:white;font-size:4.5cqw}
+.phone em{display:block;height:.8cqw;background:linear-gradient(90deg,#44e1ba 68%,#ffffff50 68%);margin:1cqw 0}
+.scan{height:14cqw;display:grid;place-content:center;background:repeating-linear-gradient(90deg,#18273a 0 .45cqw,#fff .45cqw 1cqw,#18273a 1cqw 1.2cqw,#fff 1.2cqw 1.6cqw);border:2cqw solid white;margin-top:2cqw}
+.scan:after{content:'';width:26cqw;height:.4cqw;background:#19d6ac;box-shadow:0 0 1cqw #13ffbd}
+
+.nest{--paper:#d4e6df;--tone:#173d36;background-image:radial-gradient(#739a8c69 .12cqw,transparent .14cqw);background-size:2cqw 2cqw}
+.nest .visual{display:grid;place-items:center}
+.tree{display:grid;grid-template-columns:repeat(3,1fr);gap:6cqw 3cqw;width:84%;transform:rotateX(26deg) rotateZ(-10deg) translateY(3cqw);position:relative}
+.tree b{background:#fff;color:#244b43;border-radius:1.7cqw;text-align:center;font-size:2.1cqw;line-height:8cqw;box-shadow:0 .8cqw #94b9ac,0 2cqw 4cqw #21433435}
+.tree b:first-child,.tree b:last-child{grid-column:2;grid-row:1;background:#146458;color:#fff;box-shadow:0 .8cqw #0a4239,0 2cqw 4cqw #21433435}
+.tree b:nth-child(2){grid-column:1;grid-row:2}
+.tree b:nth-child(3),.tree b:nth-child(4){grid-row:2}
+.tree b:last-child{grid-row:3}
+.tree:before,.tree:after{content:'';position:absolute;inset:30% 15%;border:.34cqw solid #478276;border-radius:2cqw;z-index:-1}
+.tree:after{inset:12% 50%;border-width:.17cqw}
+
+.sales{--paper:linear-gradient(130deg,#ffc6a1,#fd8458);--tone:#542009}
+.panel{background:#fff;box-shadow:0 .6cqw #cf7554,0 3cqw 5cqw #9535084d;border-radius:2.6cqw;padding:4cqw;position:absolute;left:10%;width:74%;top:20%;font-size:2cqw;transform:rotateZ(-6deg)}
+.panel b{display:block;font-size:4.4cqw;color:#222;letter-spacing:-.1cqw}
+.bars{display:flex;align-items:end;gap:2cqw;height:18cqw;margin:2cqw 0 0;background:repeating-linear-gradient(0deg,#f1f1f1 0 .2cqw,transparent .2cqw 4cqw)}
+.bars i{height:var(--h);flex:1;background:linear-gradient(#ff7241,#ffbf9f);border-radius:.7cqw .7cqw 0 0}
+.mini{top:48%;left:60%;width:32%;background:#271d20;color:white;transform:rotate(9deg);box-shadow:0 .6cqw #54464a,0 3cqw 5cqw #9535084d}
+.mini b{color:#ff9871;font-size:5.2cqw}
+.mini hr{border:0;border-bottom:1px solid #fff4}
+
+.gantt{--paper:#d9d4fa;--tone:#393058}
+.gantt .panel{width:87%;left:7%;top:21%;transform:rotate(-4deg);box-shadow:0 .7cqw #aea6d2,0 3cqw 5cqw #554c9447}
+.gantt .panel b{font-size:3cqw;margin-bottom:1cqw}
+.track{display:flex;align-items:center;height:6.5cqw;border-top:1px solid #e7e7ed;background:repeating-linear-gradient(90deg, transparent 0 10.9cqw,#eeeeff 10.9cqw 11cqw)}
+.track span{width:22cqw;background:white}
+.track i{height:2.7cqw;border-radius:.6cqw;background:var(--bg);width:var(--w);margin-left:var(--s)}
+
+#about{display:grid;grid-template-columns:2fr 3fr;gap:30px}
+#about p{font-size:clamp(17px,1.55vw,23px);line-height:1.9;max-width:32em}
+#about p+p{font-size:15px;color:var(--quiet);margin-top:20px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;gap:14px;flex-wrap:wrap;font-size:14px}
+footer a{font-weight:bold}
+
+
+html{scrollbar-gutter:stable}body{min-width:1024px;overflow-x:clip}button{font-family:inherit}
+[hidden]{display:none!important}header .gh:hover{border-color:#204fff66}.copy{width:50%;z-index:1}.copy p{max-width:none;pointer-events:auto;font-size:clamp(15px,1.18vw,19px);line-height:1.95}
+.copy .cta{padding-inline:30px}.actions{gap:28px}.actions a:last-child:after{position:absolute;content:"";inset:auto 0 -3px;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .3s}.actions a:last-child{position:relative}.actions a:hover:after{transform:none}
+.showroom{position:absolute;width:52%;right:3.8%;top:4%;height:89%;display:grid;align-items:center;container-type:inline-size;user-select:none;touch-action:pan-y}
+.showroom:before{content:"";position:absolute;inset:5% -4% 0;background:radial-gradient(ellipse at 53% 54%,#b6c9ff9c,transparent 69%);filter:blur(11px)}
+.deck{position:relative;perspective:155cqw;width:100%;aspect-ratio:1.27;transform-style:preserve-3d}
+.scene{position:absolute;inset:0;width:100%;height:100%;transform-style:preserve-3d;text-align:left;outline-offset:-4px;touch-action:pan-y}
+.device{position:absolute;inset:11% 5% auto 9%;aspect-ratio:1.48;display:block;transform-style:preserve-3d;transform:translate3d(var(--drag,0px),var(--scroll,0px),0) rotateX(calc(12deg + var(--x,0deg))) rotateY(calc(-19deg + var(--y,0deg))) rotateZ(-6deg);transition:transform .48s cubic-bezier(.2,.77,.25,1);will-change:transform}
+.dragging .device{transition:none}.dragging{cursor:grabbing}.device:before,.device:after,.surface,.focus,.launch{border-radius:2.35cqw;position:absolute}
+.device:before,.device:after{content:'';inset:0;box-shadow:-1.5cqw 4cqw 7cqw #19389433,inset 0 0 0 .15cqw #ffffffa1;transition:transform .62s cubic-bezier(.2,.8,.23,1)}
+.device:before{transform:translate3d(4.3cqw,-4.8cqw,-6cqw);background:linear-gradient(148deg,#a5c9ff99,#4b72ffbd 85%)}
+.device:after{transform:translate3d(2cqw,-2.5cqw,-3.4cqw);background:linear-gradient(120deg,#2341fe 10%,#0630d5 79%,#4664ff 100%);box-shadow:0 .38cqw #031b8a,-1cqw 3cqw 5cqw #133ddd26}
+.surface{display:flex;flex-direction:column;overflow:hidden;inset:0;background:white;padding:.38cqw;border:1px solid white;box-shadow:0 .18cqw #e1e8ff,0 .35cqw #bac8e3,0 .54cqw #8fa6db,0 2.5cqw 5cqw #25388242}
+.chrome{display:flex;align-items:center;gap:.65cqw;padding:0 2cqw;height:8.8%;flex:none}.chrome i{width:.82cqw;aspect-ratio:1;border-radius:50%;background:#c3cce1}.chrome i:first-child{background:#2756ff}.chrome small{position:absolute;left:50%;transform:translateX(-50%);color:#65718b;font-size:1.2cqw;font-weight:bold;letter-spacing:.12em}.chrome b{margin-left:auto;width:3.5cqw;height:.48cqw;border-radius:1cqw;background:#e1e5f0}
+.surface img{width:100%;height:91.2%;border-radius:0 0 1.7cqw 1.7cqw;object-fit:cover;object-position:top;pointer-events:none;display:block}
+.focus{width:39cqw;right:-7cqw;top:68%;background:linear-gradient(134deg,#fffffffa,#f0f5fffa);transform:translateZ(8cqw) rotateZ(7deg) rotateY(6deg);border:.18cqw solid white;box-shadow:0 .4cqw .2cqw #a8bbe5,-.7cqw 2.5cqw 4.5cqw #12267b44,0 0 2cqw #295dff14;padding:2.6cqw 2.9cqw 2.7cqw;font-size:1.8cqw;color:#26345b;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.focus-title,.steps,.metrics,.approval,.coil{display:flex;align-items:center;justify-content:space-between}.focus-title{font-weight:600;font-size:2.2cqw;justify-content:start;gap:1cqw;line-height:1.5}
+.focus-title i{display:block;width:.62cqw;height:2.15cqw;border-radius:.5cqw;background:var(--blue)}
+.focus-title em{font:600 1.8cqw Arial,sans-serif;color:#2248ef;font-style:normal;background:#e1e9ff;padding:.55cqw 1.4cqw;margin-left:auto;border-radius:3cqw}
+.focus strong{display:block;font-size:1.75cqw;margin-top:1.35cqw;font-weight:500;color:#485779}
+.approval{margin:1.8cqw .4cqw .7cqw;position:relative}
+.approval:before{content:"";position:absolute;inset:46% .6cqw auto;height:.32cqw;background:linear-gradient(to right,#19be99 49%,#3874ff 49% 68%,#cfd9ef 68%)}
+.approval b{position:relative;width:2.55cqw;aspect-ratio:1;border-radius:50%;background:#14b594;box-shadow:0 .32cqw .85cqw #12958435}
+.approval b:nth-child(-n+2):before{content:"";position:absolute;inset:27% 20% 34% 24%;border:solid white;border-width:0 0 .27cqw .27cqw;transform:rotate(-45deg)}
+.approval b:nth-child(3){background:#365eff;box-shadow:0 0 0 .6cqw #244cff1f;border:.37cqw solid #fff}
+.approval b:nth-child(4){background:#dce4f3;box-shadow:0 0 0 .15cqw #c1cde1 inset}
+.steps{font-size:1.64cqw;color:#485779}.steps span:nth-child(3){color:var(--blue)}
+.coil{margin:1.4cqw 0 .8cqw;height:3cqw;border-radius:.47cqw;overflow:hidden;gap:.22cqw}.coil b{background:#345aff;height:100%;flex:1}.coil b:nth-child(even){background:#99bcff}.coil b:nth-child(n+3){flex:.93}.metrics{font: bold 3.8cqw/2 Arial;padding:0 2cqw;color:var(--blue)}
+.launch{bottom:-5.7cqw;left:7cqw;transform:translateZ(4cqw);box-shadow:0 .3cqw .2cqw #0a1ba7,0 1.3cqw 3cqw #0c37d640;background:#204fff;color:white;display:flex;align-items:center;gap:1cqw;padding:1.5cqw 2.6cqw;font-size:1.86cqw;font-weight:bold;border-radius:4cqw;transition:transform .46s,background .3s}
+.launch:before{content:"";width:1.8cqw;height:1.48cqw;border:solid currentColor;border-width:.45cqw .2cqw .2cqw;border-radius:.28cqw}
+.scene:hover .launch{background:#122ecb;transform:translateZ(7cqw)}
+.scene:hover .focus{transform:translateZ(12cqw) rotateZ(6deg) rotateY(8deg)}
+.scene:hover .device:before{transform:translate3d(7cqw,-7cqw,-8cqw)}.scene:hover .device:after{transform:translate3d(3.5cqw,-3.8cqw,-4cqw)}
+.switches{position:absolute;right:0;bottom:4.5%;display:flex;align-items:center;gap:16px}
+.selector,.filters,.routes{display:flex;align-items:center;isolation:isolate;position:relative}
+.selector{border-radius:28px;background:#e9ecf3d4;padding:4px;gap:1px}
+.selector button{border-radius:25px;font-size:13px;color:#576175;font-weight:500;padding:6px 16px;transition:color .22s}
+.selector button:hover,.selector button[aria-pressed=true]{color:#1744f2}
+.selector>i,.filters>i,.routes>i{position:absolute;top:0;left:0;background:white;box-shadow:0 1px 4px #22357221,0 .5px 1px #22357214;border-radius:25px;z-index:-1;pointer-events:none}
+.filters>i,.routes>i{background:var(--ink);box-shadow:none}.filters button{transition:color .24s}.filters button[aria-pressed=true]{background:transparent}.filters button:not([aria-pressed=true]):hover{box-shadow:none;color:var(--blue)}
+.compass:hover i:before{animation:scroll .8s ease infinite}@keyframes scroll{50%{transform:translateY(8px)}}
+.grid{align-items:start;align-content:start}.cover{width:100%;display:block;text-align:left}.visual{display:block;pointer-events:none}.visit{position:absolute;right:4.8%;bottom:6%;border-radius:26px;padding:9px 17px;font-size:13px;font-weight:600;background:var(--ink);color:white;transform:translateY(9px);opacity:0;transition:.28s;box-shadow:0 6px 15px #14193126}
+.cover:is(:hover,:focus-visible) .visit{opacity:1;transform:none}.window,.phone,.tree,.panel,.nodes,.scan:after{transition:transform .6s cubic-bezier(.16,1,.3,1)}.cover:hover .window{transform:translateZ(30px) translateY(-3%) rotateX(5deg) rotateY(-4deg) rotateZ(-2deg)}.cover:hover .phone:first-child{transform:rotate(-6deg) translate(-5%,-6%)}.cover:hover .phone+.phone{transform:rotate(4deg) translateX(5%)}.cover:hover .scan:after{animation:scanning 1.55s ease infinite alternate}@keyframes scanning{from{transform:translateY(-3.5cqw)}to{transform:translateY(3.5cqw)}}
+.cover:hover .tree{transform:rotateX(8deg) rotateZ(-3deg) translateY(2cqw)}.tree b{transition:transform .5s}.cover:hover .tree b:nth-child(n+2):nth-child(-n+4){transform:translateY(-.7cqw);background:#f4fffc}
+.cover:hover .panel:not(.mini){transform:rotateZ(-2deg) translateY(-2%)}.cover:hover .mini{transform:translate3d(4%,-8%,26px) rotateZ(4deg)}.bars i,.track i{transform-origin:left bottom}
+article p{text-wrap:pretty}.under h3{letter-spacing:-.025em}.under h3 button{font:inherit;padding:0}.more i{width:12px;height:12px;position:relative;margin-left:4px}.more i:after,.more i:before{content:"";position:absolute;top:5px;left:0;right:0;height:1px;background:currentColor;transition:transform .35s}.more[aria-expanded=false] i:after{transform:rotate(90deg)}
+.options{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .38s,opacity .3s}.options:not([inert]){grid-template-rows:1fr;opacity:1}.options div{overflow:hidden;display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}.options button{margin-top:15px;margin-bottom:4px;border:1px solid var(--line);border-radius:24px;padding:7px 15px;font-size:14px}.options button:hover,.options button:focus-visible{background:var(--blue);color:white;outline-offset:0}.notice{font-size:13px;color:#6b7183;margin:40px 0 0}
+.flow{--paper:radial-gradient(ellipse at 70% 80%,#1633a4,#101b47 74%);background-color:#152d72;background-image:radial-gradient(#91abff65 .12cqw,transparent .14cqw),var(--paper);background-size:2cqw 2cqw,cover}.nodes{position:absolute;inset:21% 7% 10%;display:flex;gap:4cqw;align-items:center;transform:rotateX(15deg) rotateY(-9deg) rotateZ(-7deg);transform-style:preserve-3d}.nodes div{position:relative;background:#f8faff;border:1px solid #fff;border-radius:1.8cqw;padding:2.5cqw 1.7cqw;width:26cqw;box-shadow:0 .7cqw #9daee4,0 2cqw 4cqw #070a4060}.nodes div:nth-child(2){background:#2f54ff;color:white;border-color:#688bff;transform:translateZ(4cqw);box-shadow:0 .7cqw #172ba5,0 2cqw 4cqw #070a4060}.nodes small{font-size:1.45cqw;letter-spacing:.07em}.nodes b{display:block;font-size:2.45cqw;margin-top:2.4cqw}.nodes p{font-size:1.8cqw;color:inherit;margin-top:.6cqw}.nodes div:not(:last-child):after{content:"";position:absolute;top:50%;left:100%;width:5cqw;height:.3cqw;background:#9db9ff}.cover:hover .nodes{transform:rotateX(0) rotateY(0) rotateZ(0)}
+dialog{width:min(95vw,2080px);height:92vh;max-width:97vw;max-height:96vh;padding:0;background:#f6f7fa;border:0;color:var(--ink);border-radius:19px;box-shadow:0 30px 85px #0c215645;overflow:hidden}
+dialog::backdrop{background:#0d173f70;backdrop-filter:blur(10px);transition:opacity .3s}dialog.closing::backdrop{opacity:0}body:has(dialog[open]){overflow:hidden}.viewer{display:flex;flex-direction:column;height:100%;background:white}
+.bar{display:flex;align-items:center;gap:2.25vw;flex:none;border-bottom:1px solid var(--line);padding:14px 21px}.bar h2{font-size:19px;letter-spacing:-.02em}.routes{gap:2px}.routes button,.bar a,.bar .exit{font:500 14px/1.6 Arial,'Microsoft YaHei',sans-serif;padding:7px 14px;border-radius:24px}.routes button{transition:color .25s}.routes button[aria-pressed=true]{color:white}.bar a{margin-left:auto}.bar .exit{border:1px solid var(--line);padding-inline:19px}.bar .exit:hover{background:#eef2ff;color:var(--blue)}.bar a[hidden]+button{margin-left:auto}
+.content{position:relative;flex:1;min-height:0;overflow:hidden;background:#f6f7fa}
+.content iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;transform-origin:0 0;background:#fff}
+.loading{position:absolute;inset:0;display:grid;place-content:center;align-items:center;background:#f6f7fa;color:var(--quiet);font-size:14px;gap:14px}.loading:before{content:'';height:3px;background:linear-gradient(to right,#d6e0ff,#204fff,#d6e0ff);border-radius:3px;background-size:200%;animation:load .7s infinite alternate}@keyframes load{to{background-position:100%}}
+.recipe{height:100%;display:grid;align-items:center;overflow:auto;background:linear-gradient(#f6f7faaa,#fff0),radial-gradient(#a5b6e071 1px,transparent 1.2px) center/22px 22px}
+.recipe-inner{width:min(88%,1200px);margin:auto;padding:42px 0}.recipe small{color:var(--blue)}.recipe h3{font-size:clamp(32px,3vw,54px);letter-spacing:-.04em;margin:10px 0 40px}.pipeline,.recipe dl{display:grid;grid-template-columns:repeat(4,1fr);gap:3.8%;margin:0 0 42px}
+.pipeline section{box-shadow:0 5px 0 #d7dff7,0 14px 35px #1734910e;background:white;padding:28px 18px;border-radius:16px;position:relative;border:1px solid #e0e5f6}.pipeline section:not(:last-child):after{content:"";height:2px;background:#8ba0eb;position:absolute;left:100%;top:50%;width:19%}
+.pipeline section:nth-child(3){background:var(--blue);color:white;border-color:#426dff;box-shadow:0 5px #193ada,0 15px 33px #123ff82a}.pipeline section:nth-child(3) small{color:white}.pipeline b,.recipe dd{font-size:21px;margin:18px 0 0;display:block}.pipeline span,.recipe dt{font-size:14px;opacity:.78}.recipe dd{font-weight:600;margin-top:6px}.recipe dl>div{padding:0 18px;border-left:1px solid #bec8e6}.recipe p{font-size:17px}.recipe .notice{margin-top:16px}
+@media(max-width:1200px){.copy p{max-width:26em}.copy p br{display:none}.bar{gap:14px}.routes button{padding-inline:10px}.selector button{font-size:12px}.bar h2{font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+.swipe{color:#686f7f;font-size:12px;letter-spacing:.08em}.switches{gap:18px}
+.loading.poster{display:block;background:white;overflow:hidden}.loading.poster:before{display:none}.poster img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.floor{height:100%;display:grid;grid-template-columns:minmax(340px,1fr) minmax(380px,460px);gap:8%;align-items:center;justify-content:center;padding:0 max(7%,calc((100% - 1080px)/2));background:radial-gradient(ellipse at 74% 36%,#cedcff9e,transparent 63%),#f5f7fb}
+.floor .terminal{position:relative;height:min(90%,850px);width:100%;border-radius:24px;background:white;border:6px solid white;box-shadow:0 25px 65px #1c3a831e,0 3px 6px #25356d19;overflow:hidden}
+.floor .station{max-width:455px;flex:none}.station small{color:var(--blue);font-size:13px}.station h3{font-size:clamp(30px,2.6vw,50px);letter-spacing:-.04em;margin:14px 0 20px}.station p{color:var(--quiet);line-height:1.9;font-size:16px;margin:0 0 26px}
+.samples{display:flex;gap:14px}.samples button{flex:1;display:flex;align-items:start;flex-direction:column;text-align:left;padding:17px;gap:10px;background:white;border:1px solid #d4deed;border-radius:14px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative}.samples button:hover,.samples button[aria-pressed=true]{transform:translateY(-4px);box-shadow:0 10px 30px #234de411;border-color:#3159ff}
+.samples b{font:600 16px Consolas,monospace;letter-spacing:.05em}.samples span{font-size:14px}.samples .code{height:32px;display:block;width:100%;background:repeating-linear-gradient(to right,#161f38 0 1px,transparent 1px 4px,#161f38 4px 7px,transparent 7px 9px,#141929 9px 11px,transparent 11px 13px,#161f38 13px 14px,transparent 14px 16px,#161f38 16px 20px,transparent 20px 24px)}.samples button:nth-child(2) i{transform:scaleX(-1)}
+.station .status{margin:24px 0 0;font-size:14px;color:#4154a4;line-height:1.75;min-height:3.5em}
+.station .status[data-tone=ok]{color:#097c69}.station .status[data-tone=bad]{color:#b23d2a}
+@media(max-height:710px){.station h3{margin:8px 0;font-size:28px}.station p{font-size:14px;margin:0 0 14px}.station .status{margin:16px 0}.samples button{padding:12px}}
+
+</style></head>
+<body id="top">
+
+<header class="wrap row">
+<a class="brand" href="#top"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>night-k</a>
+<nav aria-label="主导航"><a href="#work">作品</a><a href="#about">关于我</a><a href="#contact">联系</a></nav>
+<a class="gh row" href="https://github.com/night-k" aria-label="GitHub 个人主页"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.24c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.23 1.84 1.23 1.07 1.83 2.81 1.3 3.49.99.1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 0"/></svg>GitHub</a></header>
 <main class="wrap">
-<section id="work">
-<div class="title"><h2>交互作品<sup>05</sup></h2><span class="label">SELECTED WORK</span></div>
-<div class="shelf">
-<div class="projector"><a class="film m22 show" href="works.html?p=m22" target="_blank" rel="noopener" tabindex="0" aria-label="车间生产与分条排程 · 分条计划"><div class="soft"></div><img width="1350" height="848" loading="lazy" src="m22.webp" alt="车间生产与分条排程界面"><span>Shop floor</span><strong>打开演示</strong></a><a class="film b0" href="works.html?p=b0" target="_blank" rel="noopener" tabindex="-1" aria-label="钢构订单履约 · 展开流程图"><div class="soft"></div><img width="1350" height="848" loading="lazy" src="b0.webp" alt="钢构订单履约界面"><span>Order fulfillment</span><strong>打开演示</strong></a><a class="film v1" href="sales.html#/poms/phase1/index" target="_blank" rel="noopener" tabindex="-1" aria-label="从商机到回款 · 销售流程"><div class="soft"></div><img width="1350" height="848" loading="lazy" src="v1.webp" alt="从商机到回款界面"><span>Sales & delivery</span><strong>打开演示</strong></a><a class="film g19" href="works.html?p=g19" target="_blank" rel="noopener" tabindex="-1" aria-label="项目排期与风险 · 项目概览"><div class="soft"></div><img width="1350" height="848" loading="lazy" src="g19.webp" alt="项目排期与风险界面"><span>Project planning</span><strong>打开演示</strong></a><a class="film n0" href="works.html?p=n0" target="_blank" rel="noopener" tabindex="-1" aria-label="Nova UI 教务工作台 · 教务首页"><div class="soft"></div><img width="1350" height="848" loading="lazy" src="n0.webp" alt="Nova UI 教务工作台界面"><span>Nova UI</span><strong>打开演示</strong></a></div>
-<div class="entries"><article data-project="m22" class="entry active"><h3><button aria-expanded="true" aria-controls="case0"><small>01</small><span>车间生产与分条排程</span><i></i></button></h3><div class="detail" id="case0" ><div><p>一卷料要切给几张订单？在电脑上选母卷、看排刀方案，再到手持端看现场怎么投料和报工。</p><div class="links"><a href="works.html?p=m22" target="_blank" rel="noopener">分条计划</a><a href="works.html?p=m9" target="_blank" rel="noopener">扫码投料</a><a href="works.html?p=m12" target="_blank" rel="noopener">生产报工</a><a href="works.html?p=m0" target="_blank" rel="noopener">全部流程</a></div></div></div></article><article data-project="b0" class="entry "><h3><button aria-expanded="false" aria-controls="case1"><small>02</small><span>钢构订单履约</span><i></i></button></h3><div class="detail" id="case1" inert><div><p>一张用料清单分成自制、外购、委外三条线。把它们放到一张图上，看哪些环节可以并行，发货前还要等哪一步。</p><div class="links"><a href="works.html?p=b0" target="_blank" rel="noopener">展开流程图</a></div></div></div></article><article data-project="v1" class="entry "><h3><button aria-expanded="false" aria-controls="case2"><small>03</small><span>从商机到回款</span><i></i></button></h3><div class="detail" id="case2" inert><div><p>中标之后，商机里填过的信息怎么带进合同？合同签了，哪些内容又要交给项目组？我把销售和立项放在同一套演示里。</p><div class="links"><a href="sales.html#/poms/phase1/index" target="_blank" rel="noopener">销售流程</a><a href="sales.html#/poms/phase2/index" target="_blank" rel="noopener">项目立项</a><a href="sales.html#/poms/phase3/index" target="_blank" rel="noopener">知识归档</a><a href="sales.html#/poms/phase4/index" target="_blank" rel="noopener">人才档案</a></div></div></div></article><article data-project="g19" class="entry "><h3><button aria-expanded="false" aria-controls="case3"><small>04</small><span>项目排期与风险</span><i></i></button></h3><div class="detail" id="case3" inert><div><p>两项任务同时开工，其中一项晚了，会影响谁？我把排期、超期预警和风险清单放在一起，先看时间，再找负责人。</p><div class="links"><a href="works.html?p=g19" target="_blank" rel="noopener">项目概览</a><a href="works.html?p=g22" target="_blank" rel="noopener">甘特图</a><a href="works.html?p=g24" target="_blank" rel="noopener">超期预警</a><a href="works.html?p=g26" target="_blank" rel="noopener">风险清单</a></div></div></div></article><article data-project="n0" class="entry "><h3><button aria-expanded="false" aria-controls="case4"><small>05</small><span>Nova UI 教务工作台</span><i></i></button></h3><div class="detail" id="case4" inert><div><p>一批课表里，课程代码重复了，学时也填错了。导入前就把问题标到具体一行，改完再看哪些记录可以提交。</p><div class="links"><a href="works.html?p=n0" target="_blank" rel="noopener">教务首页</a><a href="works.html?p=n2" target="_blank" rel="noopener">组件与导入</a><a href="works.html?p=n1" target="_blank" rel="noopener">课程管理</a></div></div></div></article></div>
+<div class="hero">
+<div class="copy"><div class="mono kicker">SELECTED WORK &nbsp; / &nbsp; 2026</div><h1>Elliott<span></span></h1>
+<p>我在做工业软件原型，从电脑上排产，到车间里扫码报工。<br>最近也在本地跑生成模型，试着把一张图变成一段视频。</p>
+<div class="actions"><a class="cta" href="#work">浏览作品</a><a href="#about">关于我</a></div></div>
+<div class="showroom" aria-label="项目预览"><div class="deck"><button class="scene" data-open="0" aria-label="体验Nova UI 教务工作台" ><span class="device" aria-hidden="true"><span class="surface"><span class="chrome"><i></i><i></i><i></i><small>NOVA UI</small><b></b></span><img draggable="false" src="n0.webp" alt=""></span><span class="focus"><span class="focus-title"><i></i>待办审批<em>23</em></span><strong>教学任务导入</strong><span class="approval"><b></b><b></b><b></b><b></b></span><span class="steps"><span>提交</span><span>审核</span><span>审批</span><span>生效</span></span></span><span class="launch">打开演示</span></span></button><button class="scene" data-open="1" aria-label="体验车间生产与分条排程" hidden><span class="device" aria-hidden="true"><span class="surface"><span class="chrome"><i></i><i></i><i></i><small>MES / SHOP FLOOR</small><b></b></span><img draggable="false" src="m22.webp" alt=""></span><span class="focus"><span class="focus-title"><i></i>排刀方案<em>分条</em></span><strong>母卷宽度　1,250 mm</strong><span class="coil"><b></b><b></b><b></b><b></b></span><span class="steps"><span>300</span><span>300</span><span>280</span><span>280</span></span></span><span class="launch">打开演示</span></span></button><button class="scene" data-open="4" aria-label="体验项目排期与风险" hidden><span class="device" aria-hidden="true"><span class="surface"><span class="chrome"><i></i><i></i><i></i><small>PROJECT / PLANNING</small><b></b></span><img draggable="false" src="g19.webp" alt=""></span><span class="focus"><span class="focus-title"><i></i>项目风险<em>本月</em></span><span class="metrics"><b>8</b><b>5</b><b>3</b></span><span class="steps"><span>待处理</span><span>未关闭</span><span>时间紧张</span></span></span><span class="launch">打开演示</span></span></button></div></div>
+<div class="switches"><span class="swipe">拖动切换</span><div class="selector" role="group" aria-label="切换项目预览"><i></i><button aria-pressed="true">教务工作台</button><button aria-pressed="false">分条排产</button><button aria-pressed="false">项目管理</button></div></div>
+<a class="compass mono" href="#work"><i></i> SCROLL TO EXPLORE</a>
 </div>
-<div class="notice">演示使用示例数据，企业名称已隐去。请勿填写真实业务信息。</div>
-</section>
-<section id="lab">
-<div class="title"><h2>实验室<sup>03</sup></h2><span class="label">EXPERIMENTS</span></div>
-<div class="labgrid">
-<button class="toy turbine" id="openRotor"><div><img src="mode1.webp" loading="lazy" alt="涡轮分解图"><small>01 &nbsp; / &nbsp; WEBGL</small></div><h3>拆一台涡轮</h3><p>把机匣、叶轮和轴心沿同一根轴拆开看。</p></button>
-<button class="toy pipeline" id="openFlow"><div><svg id="waves" viewBox="0 0 460 290" fill="none" aria-hidden="true"></svg><small>02 &nbsp; / &nbsp; COMFYUI</small></div><h3>从一张图到一段视频</h3><p>对照本地两套工作流的节点、尺寸和采样设置。</p></button>
-<button class="toy knot" id="openKnot"><div><img src="knot.webp" loading="lazy" alt="蓝色三叶结"><small>03 &nbsp; / &nbsp; GLSL</small></div><h3>三叶结的表面</h3><p>换一种材质，看看高光怎么沿着沟槽移动。</p></button>
-</div></section>
-<section id="now"><div class="title"><h2>最近在做</h2><span class="label">NOW</span></div>
-<div class="notes"><div><small>01 &nbsp; / &nbsp; 车间</small><h3>这卷料最后去了哪儿？</h3>
-<p>我在梳理分条排产。一卷料切开，几卷分给不同的订单，边上还剩两条窄料。排刀图画完，我还想从车间倒着走一遍。拿起一卷料，扫一下条码，能不能查到它是从哪卷切下来的、原来排给了谁？</p></div>
-<div><small>02 &nbsp; / &nbsp; 本地生成</small><h3>先出一张图，再让它动起来。</h3>
-<p>我在本机用 ComfyUI 搭了两套流程。文生图时把种子固定在 42，方便对照改词前后的差别。做视频时，我拿一张图当第一帧，往后留出大约五秒，看看这点时间够不够把一个动作交代清楚。</p></div></div>
-</section>
+<section id="work"><div class="row titles"><h2>精选作品<sup id="count" aria-live="polite">06</sup></h2>
+<div class="filters" role="group" aria-label="作品分类"><i></i><button aria-pressed="true">全部</button><button aria-pressed="false">组件设计</button><button aria-pressed="false">业务系统</button><button aria-pressed="false">AI 工作流</button></div></div>
+<div class="grid"><article data-cat="1" data-id="0"><button class="cover nova" data-open="0" aria-label="打开Nova UI 教务工作台"><span class="tag">01 / NOVA UI</span><span class="visual" aria-hidden="true"><img class="window" src="n0.webp" alt=""></span><span class="visit">打开体验</span></button><div class="row under"><h3><button data-open="0">Nova UI 教务工作台</button></h3><button class="more" aria-expanded="false" aria-controls="options0">项目详情 <i></i></button></div><p>从待办审批到课程导入，试试怎么在提交前找出重复代码和错误学时。</p><div id="options0" class="options" inert><div><button data-open="0" data-view="0">教务首页</button><button data-open="0" data-view="1">课程管理</button><button data-open="0" data-view="2">组件与导入</button></div></div></article>
+<article data-cat="2" data-id="1"><button class="cover mes" data-open="1" aria-label="打开车间生产与分条排程"><span class="tag">02 / MES / SHOP FLOOR</span><span class="visual" aria-hidden="true"><div class="phone"><strong>生产任务</strong><div class="dark">今日报工进度<b>68%</b><em></em></div><div><b>分条加工</b>工单 · MO-0201</div><div><b>领料确认</b>待扫码</div></div><div class="phone"><strong>扫码投料</strong><div><b>原料卷 · A01</b>核对物料条码</div><section class="scan"></section><div class="dark">确认投料</div></div></span><span class="visit">打开体验</span></button><div class="row under"><h3><button data-open="1">车间生产与分条排程</button></h3><button class="more" aria-expanded="false" aria-controls="options1">项目详情 <i></i></button></div><p>一卷料要切给几张订单？在电脑上选母卷、看排刀方案，再到手持端扫码和报工。</p><div id="options1" class="options" inert><div><button data-open="1" data-view="0">分条计划</button><button data-open="1" data-view="1">扫码投料</button><button data-open="1" data-view="2">生产报工</button><button data-open="1" data-view="3">全部流程</button></div></div></article>
+<article data-cat="2" data-id="2"><button class="cover nest" data-open="2" aria-label="打开钢构订单履约"><span class="tag">03 / FLOW MAP</span><span class="visual" aria-hidden="true"><div class="tree"><b>发布用料清单</b><b>自制生产</b><b>外购采购</b><b>委外加工</b><b>发货组批</b></div></span><span class="visit">打开体验</span></button><div class="row under"><h3><button data-open="2">钢构订单履约</button></h3><button class="more" aria-expanded="false" aria-controls="options2">项目详情 <i></i></button></div><p>把自制、外购和委外放到一张图上，看哪些工序能并行，发货前还要等哪一步。</p><div id="options2" class="options" inert><div><button data-open="2" data-view="0">全景流程</button></div></div></article>
+<article data-cat="2" data-id="3"><button class="cover sales" data-open="3" aria-label="打开从商机到回款"><span class="tag">04 / POMS / SALES</span><span class="visual" aria-hidden="true"><div class="panel">销售回款 · 示例<b>¥ 286,400</b><div class="bars"><i style="--h:28%"></i><i style="--h:42%"></i><i style="--h:65%"></i><i style="--h:47%"></i><i style="--h:77%"></i><i style="--h:63%"></i><i style="--h:87%"></i><i style="--h:99%"></i></div></div><div class="panel mini">回款进度<hr><b>76.8%</b></div></span><span class="visit">打开体验</span></button><div class="row under"><h3><button data-open="3">从商机到回款</button></h3><button class="more" aria-expanded="false" aria-controls="options3">项目详情 <i></i></button></div><p>中标之后，商机里填过的信息怎么带进合同？合同签了，哪些内容又要交给项目组？</p><div id="options3" class="options" inert><div><button data-open="3" data-view="0">销售流程</button><button data-open="3" data-view="1">项目立项</button><button data-open="3" data-view="2">知识归档</button><button data-open="3" data-view="3">人才档案</button></div></div></article>
+<article data-cat="2" data-id="4"><button class="cover gantt" data-open="4" aria-label="打开项目排期与风险"><span class="tag">05 / PROJECT / PLANNING</span><span class="visual" aria-hidden="true"><div class="panel"><b>项目排期</b><div class="track"><span>需求分析</span><i style="--s:0cqw;--w:14cqw;--bg:#6550df"></i></div><div class="track"><span>图纸校核</span><i style="--s:9cqw;--w:18cqw;--bg:#9585fe"></i></div><div class="track"><span>生产准备</span><i style="--s:18cqw;--w:14cqw;--bg:#64bcbc"></i></div><div class="track"><span>现场实施</span><i style="--s:27cqw;--w:20cqw;--bg:#6858ea"></i></div><div class="track"><span>项目验收</span><i style="--s:36cqw;--w:12cqw;--bg:#f39561"></i></div></div></span><span class="visit">打开体验</span></button><div class="row under"><h3><button data-open="4">项目排期与风险</button></h3><button class="more" aria-expanded="false" aria-controls="options4">项目详情 <i></i></button></div><p>两项任务同时开工，其中一项晚了，会影响谁？对照甘特图、超期预警和风险清单找原因。</p><div id="options4" class="options" inert><div><button data-open="4" data-view="0">项目概览</button><button data-open="4" data-view="1">甘特图</button><button data-open="4" data-view="2">超期预警</button><button data-open="4" data-view="3">风险清单</button></div></div></article>
+<article data-cat="3" data-id="5" id="lab"><button class="cover flow" data-open="5" aria-label="打开从一张图到一段视频"><span class="tag">06 / COMFYUI / LOCAL</span><span class="visual" aria-hidden="true"><div class="nodes"><div><small>01 &nbsp; INPUT</small><b>载入首帧</b><p>1280 × 704</p></div><div><small>02 &nbsp; SAMPLER</small><b>视频采样</b><p>20 steps</p></div><div><small>03 &nbsp; OUTPUT</small><b>视频合成</b><p>121 帧 · 24 fps</p></div></div>
+</span><span class="visit">打开体验</span></button><div class="row under"><h3><button data-open="5">从一张图到一段视频</button></h3><button class="more" aria-expanded="false" aria-controls="options5">项目详情 <i></i></button></div><p>我在本地搭了文生图和图生视频两套工作流。切换节点图，对照输入、采样和输出设置。</p><div id="options5" class="options" inert><div><button data-open="5" data-view="0">文生图</button><button data-open="5" data-view="1">图生视频</button></div></div></article></div>
+<p class="notice">作品使用演示数据，企业名称已隐去。</p></section>
+<section id="about"><h2>关于我</h2><div><p>我最近在梳理分条排产。一卷料切开，几卷分给不同的订单，边上还剩两条窄料。排刀图画完，我还想从车间倒着走一遍。拿起一卷料，扫一下条码，能不能查到它是从哪卷切下来的、原来排给了谁？</p><p>我也在本机用 ComfyUI 搭了两套流程。文生图时把种子固定在 42，方便对照改词前后的差别。做视频时，我拿一张图当第一帧，往后留出大约五秒，看看这点时间够不够把一个动作交代清楚。</p></div></section>
 </main>
-<footer class="wrap"><a class="brand" href="#top" aria-label="night-k 首页"><svg viewBox="0 0 42 32" aria-hidden="true"><path fill="currentColor" d="M10 1h32l-3 7H7zM6 12h24l-3 7H3zM2 23h31l-3 7H0z"/></svg>night-k</a><span class="label">© ELLIOTT 2026</span><a href="https://github.com/night-k/night-k/issues" target="_blank" rel="noopener">联系与反馈</a><a href="#top">回到顶部</a></footer>
-<dialog aria-labelledby="labTitle"><div class="modalhead"><h2 id="labTitle"></h2><button id="closeDialog">关闭</button></div><div id="demo"></div></dialog>
-<script>const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
-const panel=$('#rotor'),modes=all('.modes button'),entries=all('.entry'),films=all('.film'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function selectMode(i){
- modes.forEach((b,j)=>b.setAttribute("aria-pressed",i===j));panel.dataset.mode=i;$('#still').src='mode'+i+'.webp';panel.dispatchEvent(new CustomEvent('view',{detail:i}));
+<footer id="contact" class="wrap row"><span class="mono">© 2026 ELLIOTT</span><a href="https://github.com/night-k">GitHub @night-k</a><a href="https://github.com/night-k/night-k/issues">联系与反馈</a><a href="#top">回到顶部</a></footer>
+<dialog aria-labelledby="demoName"><div class="viewer"><div class="bar"><h2 id="demoName"></h2><div class="routes" role="group" aria-label="切换项目页面"></div><a target="_blank" rel="noopener" class="direct">新窗口打开</a><button class="exit" aria-label="关闭预览">关闭</button></div>
+<div class="content"></div>
+</div></dialog>
+<template id="workflow"><div class="recipe"><div class="recipe-inner"><small>COMFYUI　/　LOCAL WORKFLOW</small><h3></h3><div class="pipeline"></div><dl></dl><p></p><div class="notice">本地配置节选，仅展示节点与参数，浏览器不执行生成。</div></div></div></template>
+<script>const projects=[["nova",1,"NOVA UI","Nova UI 教务工作台","从待办审批到课程导入，试试怎么在提交前找出重复代码和错误学时。",[["教务首页","n0"],["课程管理","n1"],["组件与导入","n2"]]],["mes",2,"MES / SHOP FLOOR","车间生产与分条排程","一卷料要切给几张订单？在电脑上选母卷、看排刀方案，再到手持端扫码和报工。",[["分条计划","m22"],["扫码投料","m9"],["生产报工","m12"],["全部流程","m0"]]],["nest",2,"FLOW MAP","钢构订单履约","把自制、外购和委外放到一张图上，看哪些工序能并行，发货前还要等哪一步。",[["全景流程","b0"]]],["sales",2,"POMS / SALES","从商机到回款","中标之后，商机里填过的信息怎么带进合同？合同签了，哪些内容又要交给项目组？",[["销售流程","v1"],["项目立项","v2"],["知识归档","v3"],["人才档案","v4"]]],["gantt",2,"PROJECT / PLANNING","项目排期与风险","两项任务同时开工，其中一项晚了，会影响谁？对照甘特图、超期预警和风险清单找原因。",[["项目概览","g19"],["甘特图","g22"],["超期预警","g24"],["风险清单","g26"]]],["flow",3,"COMFYUI / LOCAL","从一张图到一段视频","我在本地搭了文生图和图生视频两套工作流。切换节点图，对照输入、采样和输出设置。",[["文生图","image"],["图生视频","video"]]]];
+const $=(q,p=document)=>p.querySelector(q), list=(q,p=document)=>Array.from(p.querySelectorAll(q));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease='cubic-bezier(.2,.8,.22,1)';
+const run=(obj,frames,time=460,delay=0,easing=ease)=>{
+ if(reduce||!obj.animate)return Promise.resolve();
+ return obj.animate(frames,{duration:time,delay,easing,fill:'backwards'}).finished.catch(()=>{})
+};
+const waitEnd=(el)=>el.getAnimations().forEach(a=>a.cancel());
+const selector=$('.selector'),filters=$('.filters'),routes=$('.routes'),room=$('.showroom'),deck=$('.deck'),scenes=list('.scene'),cards=list('.grid article'),modal=$('dialog'),content=$('.content');
+let active=0,current=-1,view=-1,source,closing=false;
+function highlight(box,index,anim=true){
+ const bar=$('i',box),buttons=list('button',box);
+ if(!buttons.length||!bar)return;
+ if(index===undefined)index=buttons.findIndex(e=>e.getAttribute('aria-pressed')==='true');
+ if(!buttons[index])return;
+ const b=buttons[index],old=bar.getBoundingClientRect();
+ buttons.forEach((x,j)=>x.setAttribute('aria-pressed',index===j));
+ waitEnd(bar);Object.assign(bar.style,{width:b.offsetWidth+'px',height:b.offsetHeight+'px',left:b.offsetLeft+'px',top:b.offsetTop+'px'});
+ if(anim&&old.width){const after=bar.getBoundingClientRect();run(bar,[{transform:'translateX('+(old.x-after.x+(old.width-after.width)/2)+'px) scaleX('+old.width/after.width+')'},{transform:'none'}],390)}
 }
-modes.forEach((b,i)=>b.onclick=()=>selectMode(i));
-entries.forEach((row,i)=>row.querySelector('button').onclick=()=>{
- entries.forEach((entry,j)=>{const active=i===j;entry.classList.toggle('active',active);entry.querySelector('button').setAttribute('aria-expanded',active);entry.querySelector('.detail').inert=!active;films[j].classList.toggle('show',active);films[j].tabIndex=active?0:-1;films[j].setAttribute('aria-hidden',!active)});
-});
-const projector=$('.projector');
+[selector,filters,routes].forEach(el=>new ResizeObserver(()=>highlight(el,undefined,false)).observe(el));
+function choose(i,from=0){
+ if(i===active)return;
+ const sign=from?Math.sign(-from):Math.sign(i-active),prev=scenes[active],next=scenes[i];
+ active=i;highlight(selector,i);
+ scenes.forEach(el=>{waitEnd(el);el.hidden=el!==prev&&el!==next;el.inert=el!==next});
+ prev.style.zIndex='1';next.style.zIndex='2';
+ run(prev,[{opacity:1,transform:'translateX('+from+'px)'},{opacity:0,transform:'translate3d('+(-sign*16)+'%,-2%,-130px) rotateY('+(-sign*24)+'deg)'}],385).then(()=>{if(scenes[active]!==prev)prev.hidden=true});
+ run(next,[{opacity:0,transform:'translate3d('+(sign*23)+'%,4%,-100px) rotateY('+(sign*28)+'deg)'},{opacity:1,transform:'none'}],575);
+ run($('.focus',next),[{opacity:0,translate:'0 28px -65px'},{opacity:1,translate:'0 0 0'}],520,130)
+}
+list('button',selector).forEach((b,i)=>b.onclick=()=>choose(i));
+let dragging=null,skipClick=false;
+deck.onpointerdown=e=>{if(e.button!==0)return;dragging=e.clientX;skipClick=false;e.target.setPointerCapture(e.pointerId)};
+deck.onpointermove=e=>{
+ if(dragging!==null){
+   let dx=e.clientX-dragging;if(Math.abs(dx)>6)skipClick=true;
+   if(!reduce){deck.classList.add('dragging');deck.style.setProperty('--drag',Math.min(100,Math.max(-100,dx*.6))+'px')}return
+ }
+ if(reduce)return;
+ const r=deck.getBoundingClientRect();deck.style.setProperty('--y',(e.clientX-r.left)/r.width*12-2+'deg');deck.style.setProperty('--x',2-(e.clientY-r.top)/r.height*10+'deg')
+};
+function reset(){deck.removeAttribute('style');deck.classList.remove('dragging');dragging=null}
+deck.onpointerup=e=>{if(dragging===null)return;const dx=e.clientX-dragging;reset();if(Math.abs(dx)>48)choose((active+scenes.length-Math.sign(dx))%scenes.length,Math.sign(dx)*Math.min(Math.abs(dx*.6),100))};
+deck.onpointercancel=reset;deck.onpointerleave=()=>{if(dragging===null)reset()};
+deck.addEventListener('click',e=>{if(skipClick&&e.detail){e.stopPropagation();e.preventDefault()}skipClick=false},true);
 if(!reduce){
- projector.onpointermove=e=>{let r=projector.getBoundingClientRect();projector.style.setProperty('--y',((e.clientX-r.x)/r.width-.5)*15+'deg');projector.style.setProperty('--x',(0.5-(e.clientY-r.y)/r.height)*16+'deg')};
- projector.onpointerleave=()=>{projector.style.removeProperty('--x');projector.style.removeProperty('--y')};
- const io=new IntersectionObserver(list=>list.forEach(entry=>{if(!entry.isIntersecting)return;entry.target.animate([{opacity:.02,transform:'translateY(28px)'},{opacity:1,transform:'translateY(0)'}],{duration:700,easing:'cubic-bezier(.2,.8,.24,1)'});io.unobserve(entry.target)}),{threshold:.035});all('.labgrid,.notes,.shelf').forEach(el=>io.observe(el))
+ list('.copy>*').forEach((el,i)=>run(el,[{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],670,60*i));
+ run(deck,[{opacity:0,transform:'translate3d(7%,4%,-80px) rotateY(24deg)'},{opacity:1,transform:'none'}],820,80);
+ run($('.focus',deck),[{opacity:0,translate:'0 25px -80px'},{opacity:1,translate:'0 0 0'}],620,320);
+ const seen=new IntersectionObserver(obs=>obs.forEach(e=>{if(e.isIntersecting){seen.unobserve(e.target);run(e.target,[{opacity:.18,transform:'perspective(1050px) translateY(32px) rotateX(7deg)'},{opacity:1,transform:'none'}],590,+e.target.dataset.id%2*55)}}),{threshold:.07});
+ cards.forEach(e=>seen.observe(e));
 }
-let waves='';
-for(let n=0;n<47;n++){const x=6*n;waves+='<path d="M -15 '+(128+x*.35)+' C 86 '+(335-x)+' 150 '+(11+x)+' 230 '+(144-x*.1)+' S 365 '+(280-x)+' 490 '+(55+x*.48)+'" stroke="hsl('+(10+n*.52)+' 100% '+(53+n*.48)+'%)" stroke-width="1.3" opacity=".84"/>'}
-$('#waves').innerHTML=waves;
-const dialog=$('dialog'),demo=$('#demo');
-$('#closeDialog').onclick=()=>dialog.close();
-dialog.onclick=e=>{if(e.target===dialog&& (e.clientX<dialog.getBoundingClientRect().left||e.clientX>dialog.getBoundingClientRect().right||e.clientY<dialog.getBoundingClientRect().top||e.clientY>dialog.getBoundingClientRect().bottom))dialog.close()};
-let knot;
-function deploy(t){$('#labTitle').textContent=t;dialog.showModal()}
-dialog.onclose=()=>{if(knot&&demo.contains(knot)&&knot.querySelector('#play').textContent==='暂停')knot.querySelector('#play').click()};
-$('#openRotor').onclick=()=>{selectMode(1);location.hash='top';window.scrollTo({top:0,behavior:reduce?'instant':'smooth'});panel.querySelector('canvas').focus({preventScroll:true})};
-$('#openKnot').onclick=()=>{
- if(!knot){
-  knot=document.createElement('div');knot.innerHTML='<div class="shape"><img src="knot.webp" alt="钴蓝色三叶结"><canvas tabindex="0" aria-label="拖动旋转三叶结"></canvas></div><div class="swatches tabs"><button aria-pressed="true">钴蓝</button><button aria-pressed="false">银铬</button><button aria-pressed="false">琥珀</button><button id="play">旋转</button></div><p>拖动曲面，观察细密环纹上的高光。</p>';demo.replaceChildren(knot);let script=document.createElement('script');script.src='knot.js';knot.append(script)
- }else{demo.replaceChildren(knot);if(!reduce&&$('#play').textContent==='旋转')$('#play').click()}
- deploy('三叶结的表面')
-};
+function filter(i){
+ const before=cards.map(c=>c.hidden?null:c.getBoundingClientRect()),grid=$('.grid');
+ const prevHeight=grid.offsetHeight;
+ highlight(filters,i);
+ cards.forEach((c,j)=>{waitEnd(c);c.hidden=!!i&&+c.dataset.cat!==i});
+ const after=cards.map(c=>c.hidden?null:c.getBoundingClientRect());
+ after.forEach((b,j)=>{if(!b)return;const a=before[j];
+ run(cards[j],a?[{transform:'translate('+(a.x-b.x)+'px,'+(a.y-b.y)+'px)'},{transform:'none'}]:[{opacity:0,transform:'perspective(1300px) rotateX(10deg) translateY(22px) scale(.96)'},{opacity:1,transform:'none'}],460,a?0:j*25)
+ });
+ const count=$('#count');count.textContent=String(after.filter(Boolean).length).padStart(2,'0');
+ waitEnd(grid);run(grid,[{height:prevHeight+'px'},{height:grid.offsetHeight+'px'}],490);
+}
+list('button',filters).forEach((b,i)=>b.onclick=()=>{if(b.getAttribute('aria-pressed')!=='true')filter(i)});
+cards.forEach((c,j)=>{
+ const more=$('.more',c),options=$('.options',c),cover=$('.cover',c);
+ more.onclick=()=>{options.inert=!options.inert;more.setAttribute('aria-expanded',!options.inert);more.firstChild.textContent=options.inert?'项目详情 ':'收起详情 '};
+ if(!reduce){
+ cover.onpointermove=e=>{let r=cover.getBoundingClientRect();cover.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*12+'deg');cover.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*11+'deg')};
+ cover.onpointerleave=()=>cover.removeAttribute('style');
+ cover.onpointerenter=()=>list('.bars i,.track i',cover).forEach((bar,i)=>run(bar,[{transform:j===3?'scaleY(.18)':'scaleX(.14)'},{transform:'none'}],580,i*39));
+ }
+});
+const url=key=>key[0]==='v'?'sales.html#/poms/phase'+key[1]+'/index':'works.html?p='+key;
 const recipes=[
- [['写入提示词','文字编码','创建画布','1024 × 1024','采样','Euler','解码并保存','静态图像'],['画布','1024 × 1024','采样步数','25','引导系数','3','种子','42'],'固定种子、画布和采样设置后，可以只改一处提示词，对照两次的结果。'],
- [['读入图片','首帧与提示词','设置序列','1280 × 704','采样与解码','UniPC','合成视频','24 fps'],['画面','1280 × 704','采样步数','20','帧数','121','时长','约 5.04 秒'],'这套配置把一张图作为起点。121 帧按每秒 24 帧播放，成片约 5 秒。']
+ ['从文字到一张图',['写入提示词','文字编码','创建画布','1024 × 1024','采样','Euler','解码并保存','静态图像'],['画布','1024 × 1024','采样步数','25','引导系数','3','种子','42'],'我把种子固定下来，保持画布和采样设置不变。这样改一处提示词，就能对照两次的画面。'],
+ ['从一张图到一段视频',['读入图片','首帧与提示词','设置序列','1280 × 704','采样与解码','UniPC','合成视频','24 fps'],['画面','1280 × 704','采样步数','20','帧数','121','时长','约 5.04 秒'],'一张图是视频的起点。把帧数设为 121，按每秒 24 帧播放，成片大约 5 秒。']
 ];
-$('#openFlow').onclick=()=>{
- demo.innerHTML='<div class="tabs"><button>文生图</button><button>图生视频</button></div><div class="recipe" aria-live="polite"></div><p style="margin:18px auto 2px;font-size:12px;color:#92949d">本地工作流节选 · 仅展示配置，浏览器不运行生成模型</p>';
- const tabs=all('#demo .tabs button');tabs.forEach((b,i)=>b.onclick=()=>{
-  const [steps,params,note]=recipes[i];tabs.forEach((t,j)=>t.setAttribute('aria-pressed',i===j));
-  $('.recipe').innerHTML='<div class="flow">'+[0,2,4,6].map((k,n)=>'<article><small>0'+(n+1)+'</small><h4>'+steps[k]+'</h4><span>'+steps[k+1]+'</span></article>').join('')+'</div><div class="params">'+[0,2,4,6].map(k=>'<div><small>'+params[k]+'</small>'+params[k+1]+'</div>').join('')+'</div><p>'+note+'</p>'
- });tabs[0].click();deploy('从一张图到一段视频')
-};
+function workflow(i){
+ const el=$('#workflow').content.firstElementChild.cloneNode(true),[title,labels,params,text]=recipes[i];
+ $('h3',el).textContent=title;
+ $('.pipeline',el).innerHTML=[0,2,4,6].map((k,n)=>'<section><small>0'+(n+1)+'</small><b>'+labels[k]+'</b><span>'+labels[k+1]+'</span></section>').join('');
+ $('dl',el).innerHTML=[0,2,4,6].map(k=>'<div><dt>'+params[k]+'</dt><dd>'+params[k+1]+'</dd></div>').join('');$('p',el).textContent=text;
+ content.replaceChildren(el);list('.pipeline section',el).forEach((s,k)=>run(s,[{opacity:.1,transform:'perspective(720px) rotateX(24deg) translateY(18px)'},{opacity:1,transform:'none'}],465,k*65))
+}
+function fit(){
+ const frame=$('iframe',content);if(!frame)return;
+ const key=projects[current][5][view][1],scale=key==='m9'||key==='m12'?1:Math.min(1,content.clientWidth/1380);
+ frame.style.width=100/scale+'%';frame.style.height=100/scale+'%';frame.style.transform='scale('+scale+')';
+}
+new ResizeObserver(fit).observe(content);
+function floor(key,frame,loading){
+ const scan=key==='m9',wrap=document.createElement('div');wrap.className='floor';
+ const hints=scan?['试扫两种物料','同一张工单，换一卷材料会怎样？选一张示例条码，看看手持端如何核对工单的用料清单。','在清单内','不在清单内','MAT-AL-001','MAT-AL-003']:['试填报工数量','这张示例工单计划生产 1,200 件。选一个数量带入手持端，再点报工按钮，看看超过计划时会发生什么。','本次报工','超过计划','120','1300'];
+ wrap.innerHTML='<div class="station"><small>MES　/　'+(scan?'01　扫码投料':'02　生产报工')+'</small><h3>'+hints[0]+'</h3><p>'+hints[1]+'</p><div class="samples">'+[0,1].map(i=>'<button disabled aria-pressed="false">'+(scan?'<i class="code"></i>':'')+'<b>'+hints[i+4]+(scan?'':' 件')+'</b><span>'+hints[i+2]+'</span></button>').join('')+'</div><div class="status" role="status">'+(scan?'选择条码，或在右侧手动录入。':'示例只填入数量，由你决定是否报工。')+'</div></div><div class="terminal"></div>';
+ $('.terminal',wrap).append(frame,loading);content.replaceChildren(wrap);
+ run($('.station',wrap),[{opacity:.2,translate:'-22px 0'},{opacity:1,translate:'0 0'}],445);
+ frame.addEventListener('load',()=>{
+   if(!wrap.isConnected)return;
+   const doc=frame.contentDocument,input=doc.getElementById(scan?'matInput':'reportQty');
+   if(!input)return;
+   const back=doc.querySelector('.back-btn');if(back){back.title='返回分条计划';back.setAttribute('aria-label','返回分条计划');back.textContent='返回';back.style.cssText='font-size:13px;width:auto;padding:5px 9px';back.onclick=()=>showPage(0)}
+   const status=$('.status',wrap),buttons=list('button',wrap);
+   buttons.forEach((b,i)=>{b.disabled=false;b.onclick=()=>{
+    buttons.forEach(o=>o.setAttribute('aria-pressed',o===b));
+    input.value=hints[i+4];input.dispatchEvent(new Event('input',{bubbles:true}));
+    if(scan){
+     doc.querySelector('.scan-btn').click();
+     status.textContent=doc.getElementById('checkResult').innerText+' · '+doc.getElementById('checkMsg').innerText;
+     run(doc.getElementById('checkCard'),[{opacity:.4,translate:'0 8px'},{opacity:1,translate:'0 0'}],300)
+    }else{status.textContent='已填入 '+hints[i+4]+' 件。'+(i?'本次填写已超出工单的计划总量。':'请在右侧确认其余信息。')}
+    status.dataset.tone=i?'bad':'ok';run(status,[{opacity:.3,translate:'0 6px'},{opacity:1,translate:'0 0'}],290)
+   }})
+ })
+}
+function showPage(n){
+ if(view===n)return;
+ let old=view;view=n;highlight(routes,n,old>=0);
+ const [label,key]=projects[current][5][n];let external=$('.direct');external.hidden=current===5;
+ if(current===5){workflow(n);return}
+ external.href=url(key);
+ const frame=document.createElement('iframe');frame.title=projects[current][3]+' · '+label;
+ const loading=document.createElement('div');loading.className='loading';loading.textContent='正在打开'+label;
+ frame.onload=()=>{
+  if(!frame.isConnected)return;loading.remove();
+  run(frame,[{opacity:.05,translate:(old<0?0:(n>old?38:-38))+'px 0'},{opacity:1,translate:'0 0'}],365);
+  try{frame.contentDocument.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented&&!frame.contentDocument.querySelector('dialog[open]')){e.preventDefault();closeDemo()}})}catch{}
+ };
+ if(['n0','m22','g19','b0','v1'].includes(key)){loading.classList.add('poster');loading.innerHTML='<img src="'+key+'.webp" alt="">'}
+ frame.src=url(key);if(key==='m9'||key==='m12')floor(key,frame,loading);else content.replaceChildren(frame,loading);fit()
+}
+function origin(){
+ const rect=source.getBoundingClientRect(),dst=modal.getBoundingClientRect();
+ const x=rect.left+rect.width/2-dst.left-dst.width/2,y=rect.top+rect.height/2-dst.top-dst.height/2;
+ return {transform:'perspective(1550px) translate('+x+'px,'+y+'px) rotateX(6deg) rotateY('+(source.classList.contains('device')?-12:0)+'deg) scale('+Math.max(.12,rect.width/dst.width)+','+Math.max(.12,rect.height/dst.height)+')',borderRadius:'30px',opacity:.03}
+}
+function openDemo(sender){
+ const id=+sender.dataset.open,n=+sender.dataset.view||0;
+ if(modal.open||closing)return;
+ current=id;view=-1;source=sender.closest('.scene')?$('.device',sender):$('.cover',sender.closest('article'));
+ const [,,,title,,tabs]=projects[id];$('#demoName').textContent=title;
+ routes.innerHTML='<i></i>'+tabs.map(([name])=>'<button>'+name+'</button>').join('');
+ list('button',routes).forEach((b,i)=>b.onclick=()=>showPage(i));modal.showModal();showPage(n);
+ run(modal,[origin(),{transform:'none',borderRadius:'19px',opacity:1}],500,0,'cubic-bezier(.18,.83,.2,1)');$('.exit').focus({preventScroll:true});
+}
+async function closeDemo(){
+ if(closing||!modal.open)return;closing=true;waitEnd(modal);modal.classList.add('closing');
+ await run(modal,[{transform:'none',opacity:1},origin()],305,0,'cubic-bezier(.42,0,.22,1)');
+ modal.close();content.replaceChildren();modal.classList.remove('closing');current=view=-1;closing=false
+}
+list('button[data-open]').forEach(btn=>btn.onclick=()=>openDemo(btn));
+modal.oncancel=e=>{e.preventDefault();closeDemo()};$('.exit').onclick=closeDemo;modal.onclick=e=>{if(e.target===modal)closeDemo()};
+if(location.hash==='#lab')$('#lab').scrollIntoView({block:'center',behavior:'instant'});
+if(location.hash==='#now')$('#about').scrollIntoView({behavior:'instant'});
+
 </script>
-<script defer src="engine.js"></script>
 </body></html>
