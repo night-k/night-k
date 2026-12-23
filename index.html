@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elliott / night-k · 前端开发作品集</title>
+<meta name="description" content="Elliott 的个人开发作品集。通过 Nova UI 体验审批流、批量导入与人员分配。">
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1120px,89%);background:#f6f5f0;color:#142e2a;font:16px/1.75 system-ui,"Microsoft Yahei",sans-serif}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:5px}a:hover{color:#006950}a:focus-visible{outline:3px solid #00805b;outline-offset:5px}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}header,footer{padding:22px 0;border-bottom:1px solid #bdc8c1}header b{font:700 21px monospace}header b:before{content:"";display:inline-block;width:15px;height:15px;background:#107659;border-radius:50%;margin-right:10px}
+main{padding:7vw 0 4vw}h1,h2,h3,p{margin:0}h1{font:normal clamp(65px,11vw,146px)/1 Georgia,serif;letter-spacing:-.06em}h1 span{color:#11785a}
+.intro{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px;margin-bottom:6vw}.intro p{font-size:clamp(18px,2vw,23px);max-width:23em}
+small{display:block;font:600 13px/1.6 monospace;color:#16624d;letter-spacing:.08em;margin-bottom:12px}
+figure{margin:0;padding:4% 5% 0;background:#c8dfd7;border-radius:18px;overflow:hidden}img{display:block;width:100%;border-radius:10px 10px 0 0;box-shadow:0 9px 32px #244e4140}
+section{margin:38px 0}h2{font-size:clamp(32px,4vw,54px);letter-spacing:-.04em;line-height:1.25}section p{max-width:42em;margin:15px 0;color:#35534c}section nav{justify-content:flex-start}.primary{background:#164b3e;color:white;padding:9px 20px;border-radius:30px;text-decoration:none}.primary:hover{background:#086149;color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}article{border-top:1px solid #a6b7ae;padding:22px 0}h3{font-size:22px}article p{margin:12px 0 18px;color:#425b56}footer{border-top:1px solid #bdc8c1;border-bottom:0;margin-bottom:24px;font-size:14px}
+@media(max-width:720px){.intro,.grid{grid-template-columns:1fr;gap:16px}.intro{margin:26px 0 36px}header nav{font-size:14px}article{padding:16px 0}}
+</style>
+</head>
+<body>
+<header><b>night-k</b><nav aria-label="导航"><a href="#work">作品</a><a href="https://github.com/night-k">GitHub ↗</a></nav></header>
+<main>
+<div class="intro"><div><small>FRONTEND DEVELOPER</small><h1>Elliott<span>.</span></h1></div><p>我做管理系统界面。我关心的是，在一次批量操作之前，用户能否看清哪些数据会改变，哪些会保持原样。</p></div>
+<figure><a href="https://night-k.github.io/nova-ui/"><img src="https://night-k.github.io/nova-ui/assets/workbench.png" alt="打开 Nova UI 教务工作台演示，查看待办审批与流程进度"></a></figure>
+<section id="work"><small>HTML &nbsp; / &nbsp; CSS &nbsp; / &nbsp; JAVASCRIPT</small><h2>Nova UI</h2>
+<p>一套用原生前端技术编写的后台组件库。我用教务工作台把审批、课程管理和人员分配串在一起。演示使用示例数据，刷新页面即可重置。</p>
+<nav aria-label="项目链接"><a class="primary" href="https://night-k.github.io/nova-ui/">体验工作台 ↗</a><a href="https://night-k.github.io/nova-ui/nova/">组件文档</a><a href="https://github.com/night-k/nova-ui">查看源码</a></nav></section>
+<div class="grid">
+<article><small>01 / FLOW</small><h3>流程走到了哪一步？</h3><p>在重新提交与撤回之间切换，观察节点和连线如何变化。关闭动效后，当前节点仍用主题色标示。</p><a href="https://night-k.github.io/nova-ui/nova/?motion=enhanced#flow">重播审批流 ↗</a></article>
+<article><small>02 / IMPORT</small><h3>哪一行需要修改？</h3><p>加载含错误的示例，筛选重复代码和无效学时。确认导入前，可以核对将写入和跳过的行数。</p><a href="https://night-k.github.io/nova-ui/nova/#importer">检查导入样例 ↗</a></article>
+<article><small>03 / SELECTION</small><h3>筛选后还选中了谁？</h3><p>勾选一位老师，再搜索其他学院。全选只影响当前结果，视野之外的选择会单独计数，移动后也可以撤销。</p><a href="https://night-k.github.io/nova-ui/nova/#transfer">试用人员分配 ↗</a></article>
+</div></main>
+<footer><span>Elliott · 个人开发作品集</span><a href="https://github.com/night-k/nova-ui/issues">在 GitHub 反馈问题 ↗</a></footer>
+</body></html>
